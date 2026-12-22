@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tilkoza — Small Games. Big Moments.</title>
+  <meta name="description" content="Tilkoza is an independent mobile game studio creating playful iOS and Android experiences you'll want to come back to. Operated by Pushouse L.L.C-FZ." />
+  <link rel="icon" type="image/jpeg" href="assets/tilkoza-icon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #102B42;
+      --navy-deep: #0B1E30;
+      --teal: #087E83;
+      --coral: #FF603D;
+      --amber: #FF963D;
+      --cream: #FFF3D8;
+      --ink: #0F172A;
+      --muted: #475569;
+      --surface: #FFFFFF;
+      --surface-soft: #F7F8FA;
+      --border: rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--surface);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* Header */
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.2rem; letter-spacing: 0.04em; color: var(--navy); }
+    .brand img { height: 36px; width: 36px; border-radius: 10px; object-fit: cover; }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 0.94rem; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--navy); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--coral); color: #fff;
+      box-shadow: 0 10px 24px -8px rgba(255, 96, 61, 0.55);
+    }
+    .btn-primary:hover { transform: translateY(-2px); background: #f0512e; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12); color: var(--cream);
+      border: 1px solid rgba(255, 243, 216, 0.25);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-2px); }
+
+    /* Hero — Dark Editorial Stage with Art + Layered Floating Card */
+    .hero {
+      background: radial-gradient(120% 100% at 80% 10%, #0D5663 0%, var(--navy) 52%, var(--navy-deep) 100%);
+      color: #fff;
+      padding: 72px 24px 88px;
+      overflow: hidden;
+    }
+    .hero-grid {
+      max-width: 1180px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 48px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 243, 216, 0.1);
+      border: 1px solid rgba(255, 243, 216, 0.2);
+      color: var(--cream); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4.3rem);
+      font-weight: 800; letter-spacing: -0.04em; line-height: 1.04;
+      color: #FFFFFF; margin-bottom: 20px; text-wrap: balance;
+    }
+    .hero p {
+      font-size: 1.14rem; color: rgba(255, 243, 216, 0.84);
+      max-width: 46ch; margin-bottom: 32px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-stage { position: relative; }
+    .hero-art {
+      border-radius: 24px; overflow: hidden;
+      box-shadow: 0 32px 70px -20px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 243, 216, 0.14);
+    }
+    .hero-art img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .float-badge {
+      position: absolute; left: -18px; bottom: -22px;
+      background: rgba(255, 255, 255, 0.96); color: var(--ink);
+      border-radius: 16px; padding: 14px 18px;
+      display: flex; align-items: center; gap: 14px;
+      box-shadow: 0 22px 48px -12px rgba(9, 9, 11, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.8);
+    }
+    .float-badge img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
+    .float-badge strong { display: block; font-size: 0.92rem; color: var(--navy); }
+    .float-badge span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Craft Pillars — Light Spacious Bento */
+    .section { max-width: 1180px; margin: 0 auto; padding: 88px 24px; }
+    .section-head { max-width: 620px; margin-bottom: 44px; }
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+      font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .section-head p { color: var(--muted); font-size: 1.05rem; }
+
+    .bento {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    }
+    .card {
+      background: var(--surface-soft); border-radius: 22px; padding: 30px;
+      border: 1px solid var(--border);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(16, 43, 66, 0.18); }
+    .card-dark {
+      background: var(--navy); color: #fff; border-color: rgba(255, 243, 216, 0.12);
+    }
+    .card-dark p { color: rgba(255, 243, 216, 0.78); }
+    .card-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 1.25rem;
+      background: rgba(255, 96, 61, 0.12); color: var(--coral);
+      margin-bottom: 18px; font-weight: 800;
+    }
+    .card-dark .card-icon { background: rgba(255, 243, 216, 0.12); color: var(--amber); }
+    .card h3 { font-size: 1.18rem; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 0.96rem; color: var(--muted); }
+
+    /* Brand Showcase Split */
+    .split-band {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .split-inner {
+      max-width: 1180px; margin: 0 auto; padding: 80px 24px;
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 52px; align-items: center;
+    }
+    .mark-frame {
+      background: var(--navy); border-radius: 24px; padding: 28px;
+      box-shadow: 0 24px 54px -18px rgba(16, 43, 66, 0.3);
+    }
+    .mark-frame img { border-radius: 16px; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+    .split-copy h2 {
+      font-size: clamp(1.85rem, 3vw, 2.5rem); font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.12; color: var(--navy); margin-bottom: 16px;
+    }
+    .split-copy p { color: var(--muted); font-size: 1.04rem; margin-bottom: 24px; max-width: 48ch; }
+    .meta-strip {
+      display: flex; flex-wrap: wrap; gap: 28px; padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-strip strong { display: block; font-size: 1.15rem; color: var(--navy); }
+    .meta-strip span { font-size: 0.86rem; color: var(--muted); }
+
+    /* Contact Band */
+    .cta-band {
+      max-width: 1180px; margin: 72px auto; padding: 0 24px;
+    }
+    .cta-box {
+      background: linear-gradient(135deg, var(--navy) 0%, #0D4B5A 100%);
+      color: #fff; border-radius: 28px; padding: 52px 44px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px;
+    }
+    .cta-box h2 { font-size: clamp(1.6rem, 2.8vw, 2.25rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
+    .cta-box p { color: rgba(255, 243, 216, 0.82); max-width: 48ch; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #fff;
+      padding: 40px 24px;
+      color: var(--muted); font-size: 0.88rem;
+    }
+    .footer-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px;
+    }
+    .footer-legal p { margin-bottom: 6px; }
+    .footer-links { display: flex; gap: 22px; font-weight: 600; }
+    .footer-links a:hover { color: var(--navy); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .split-inner, .bento { grid-template-columns: 1fr; }
+      .float-badge { position: static; margin-top: 16px; }
+      .nav-links { display: none; }
+      .cta-box { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="Tilkoza Home">
+        <img src="assets/tilkoza-icon.jpg" alt="Tilkoza logo" />
+        <span>TILKOZA</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#craft">Our Craft</a>
+        <a href="#studio">Studio</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <a class="btn btn-primary" href="support.html">Contact Studio</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">iOS &amp; Android Game Studio · Dubai</span>
+          <h1>Small Games.<br />Big Moments.</h1>
+          <p>We’re an independent mobile game studio creating playful experiences you’ll want to come back to.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#craft">Explore Our Craft</a>
+            <a class="btn btn-ghost" href="support.html">Player Support</a>
+          </div>
+        </div>
+        <div class="hero-stage">
+          <div class="hero-art">
+            <img src="assets/tilkoza-kingdom.jpg" alt="Tilkoza mobile game studio world showcase" />
+          </div>
+          <div class="float-badge">
+            <img src="assets/tilkoza-icon.jpg" alt="Tilkoza emblem" />
+            <div>
+              <strong>Built for iPhone &amp; Android</strong>
+              <span>First titles in active production · 2027</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="craft" class="section">
+      <div class="section-head">
+        <h2>Designed for the five minutes that turn into a favorite ritual.</h2>
+        <p>Every detail starts with tactile feel, instant clarity, and respect for players’ time.</p>
+      </div>
+      <div class="bento">
+        <article class="card">
+          <div class="card-icon">▶</div>
+          <h3>Instant Pick-Up</h3>
+          <p>Zero tutorial bloat. Understand the core mechanic in three seconds and master it over months.</p>
+        </article>
+        <article class="card card-dark">
+          <div class="card-icon">✦</div>
+          <h3>Tactile Craft</h3>
+          <p>Crisp 60 fps responsiveness, warm handcrafted worlds, and rewarding sound and haptic polish.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">♥</div>
+          <h3>Player-First Fairness</h3>
+          <p>Transparent pricing, zero deceptive paywalls, and privacy-respecting design from day one.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="studio" class="split-band">
+      <div class="split-inner">
+        <div class="mark-frame">
+          <img src="assets/tilkoza-logo-dark.jpg" alt="Tilkoza curled fox cocoon logo mark" />
+        </div>
+        <div class="split-copy">
+          <h2>Clever by nature. Built to last.</h2>
+          <p>Tilkoza is the dedicated mobile gaming label of Pushouse L.L.C-FZ in Dubai. We prototype rapidly, test with real players early, and ship only the worlds that earn genuine daily joy.</p>
+          <div class="meta-strip">
+            <div>
+              <strong>iOS &amp; Android</strong>
+              <span>Global App Store &amp; Google Play</span>
+            </div>
+            <div>
+              <strong>Dubai, U.A.E.</strong>
+              <span>Pushouse L.L.C-FZ · Licence 2540189.01</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="cta-box">
+        <div>
+          <h2>Press, partnerships, or player help?</h2>
+          <p>Reach our studio team directly—real humans answer every message.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:apps@pushouse.com">apps@pushouse.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-legal">
+        <p><strong>© 2026 Pushouse L.L.C-FZ. All rights reserved.</strong></p>
+        <p>Tilkoza is a mobile game studio operated by Pushouse L.L.C-FZ, Meydan Grandstand, 6th floor, Meydan Road, Nad Al Sheba, Dubai, United Arab Emirates (Dubai Licence No. 2540189.01).</p>
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="support.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
